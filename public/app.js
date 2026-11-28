@@ -2,7 +2,6 @@ const $ = selector => document.querySelector(selector);
 const staticDeployment = document.querySelector('meta[name="site-mode"]')?.content === 'static';
 if (staticDeployment) {
   $('#find-guest').hidden = true;
-  $('.demo-note').hidden = true;
   $('#form-confirmacao > .eyebrow').textContent = 'CONFIRME COM OS NOIVOS';
   const contact = document.createElement('a');
   contact.className = 'button cream';
@@ -25,20 +24,17 @@ async function busy(button, fn) { button.disabled = true; try { await fn(); } fi
 $('.menu-button').addEventListener('click', event => { const open = $('#menu').classList.toggle('open'); event.currentTarget.setAttribute('aria-expanded', String(open)); event.currentTarget.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); });
 $('#menu').addEventListener('click', e => { if (e.target.closest('a')) { $('#menu').classList.remove('open'); $('.menu-button').setAttribute('aria-expanded', 'false'); $('.menu-button').setAttribute('aria-label', 'Abrir menu'); } });
 
-function countdown() {
-  let total = Math.max(0, Math.floor((new Date('2027-09-05T15:30:00-03:00') - Date.now()) / 1000));
-  const days = Math.floor(total / 86400); total %= 86400;
-  const hours = Math.floor(total / 3600); total %= 3600;
-  const minutes = Math.floor(total / 60), seconds = total % 60;
-  for (const [id, value] of Object.entries({ days, hours, minutes, seconds })) $('#' + id).textContent = String(value).padStart(2, '0');
-  $('#countdown-message').hidden = days + hours + minutes + seconds > 0;
-}
-countdown(); setInterval(countdown, 1000);
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('js-reveal');
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('shown'); observer.unobserve(entry.target); } }), { threshold: .08 });
-  document.querySelectorAll('.reveal').forEach(node => observer.observe(node));
-}
+const rsvpDialog = $('#rsvp-dialog');
+$('#open-rsvp').addEventListener('click', () => {
+  rsvpDialog.showModal();
+  ($('#find-guest').hidden ? $('#found-name') : $('#guest-name')).focus();
+});
+$('.dialog-close').addEventListener('click', () => rsvpDialog.close());
+rsvpDialog.addEventListener('click', event => {
+  if (event.target !== rsvpDialog) return;
+  const box = rsvpDialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) rsvpDialog.close();
+});
 
 let invitation = null;
 $('#find-guest').addEventListener('submit', async event => {
