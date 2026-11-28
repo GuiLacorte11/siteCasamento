@@ -1,6 +1,6 @@
 export const wedding = {
   couple: 'Evelin & Guilherme',
-  date: '2027-09-05T15:30:00-03:00',
+  date: '2027-09-05T14:15:00-03:00',
   venue: 'Local do evento',
   address: 'Estrada para Inácia de Carvalho, 251, São José da Lapa — MG, 33350-000',
   pixKey: '+5531991470557',
