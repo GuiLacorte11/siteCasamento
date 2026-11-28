@@ -25,10 +25,10 @@ $('.menu-button').addEventListener('click', event => { const open = $('#menu').c
 $('#menu').addEventListener('click', e => { if (e.target.closest('a')) { $('#menu').classList.remove('open'); $('.menu-button').setAttribute('aria-expanded', 'false'); $('.menu-button').setAttribute('aria-label', 'Abrir menu'); } });
 
 const rsvpDialog = $('#rsvp-dialog');
-$('#open-rsvp').addEventListener('click', () => {
+document.querySelectorAll('[data-open-rsvp]').forEach(button => button.addEventListener('click', () => {
   rsvpDialog.showModal();
   ($('#find-guest').hidden ? $('#found-name') : $('#guest-name')).focus();
-});
+}));
 $('.dialog-close').addEventListener('click', () => rsvpDialog.close());
 rsvpDialog.addEventListener('click', event => {
   if (event.target !== rsvpDialog) return;

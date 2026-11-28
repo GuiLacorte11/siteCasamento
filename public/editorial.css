@@ -4,7 +4,7 @@
 @font-face{font-family:Lato;src:url('/fonts/Lato-Bold-Official.ttf') format('truetype');font-weight:700;font-display:swap}
 :root{--wine:#3e0f0f;--olive:#4e5023;--paper:#fbf8ef;--ink:#352e25;--serif:LeJour,serif;--body:Lato,sans-serif;--script:Sloop,cursive}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--body)}main{overflow-x:clip}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{border:0;background:transparent;color:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}img{display:block;max-width:100%;height:auto}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:400}p+p{margin-top:12px}[hidden]{display:none!important}::selection{background:var(--olive);color:var(--paper)}:focus-visible{outline:2px solid currentColor;outline-offset:5px}.skip{position:fixed;top:-100px;left:20px;z-index:100;padding:10px 16px;background:var(--paper);color:var(--wine)}.skip:focus{top:10px}.eyebrow{font:700 14px/1.6 var(--body);letter-spacing:1.7px}.script-title{font:400 clamp(120px,16.4vw,236px)/.85 var(--script);letter-spacing:-.025em}.script-note{font:400 clamp(28px,2.6vw,38px)/1.35 var(--script)}.text-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid currentColor;font:400 15px/1.7 var(--body)}.text-link:hover{opacity:.75}.button{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:13px 22px;font:700 16px/1.6 var(--body);transition:background .2s}.cream{background:var(--paper);color:var(--wine)}.button:hover{background:#e6decc}
-/* The original Canva artwork remains photography; all copy stays selectable. */
+/* Readable, flowing content is used on phones. Desktop uses the original Canva pages. */
 .header{position:absolute;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:134px;padding:16px 5%;color:var(--paper)}.brand{display:flex;gap:16px;align-items:center}.brand img{width:54px;height:102px;object-fit:contain;filter:invert(1);mix-blend-mode:screen}.brand>span{font-size:14px;font-weight:700;letter-spacing:1.4px;white-space:nowrap}.brand i{font:400 24px/1 var(--script);margin:0 4px}.header nav{display:flex;align-items:center;gap:30px;font-size:14px}.header nav a{padding-block:12px}.nav-cta{border-bottom:1px solid #fbf8ef80}.menu-button{display:none}.masthead{height:100svh;min-height:620px;position:relative;background:#000;color:var(--paper);isolation:isolate}.masthead-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;opacity:.38;z-index:-1}.masthead-identity{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.masthead h1{width:min(510px,70%);line-height:1}.masthead h1 img{width:100%;height:auto;transform:translate(-.069444%,-3.958333%);filter:invert(1);mix-blend-mode:screen}.masthead-bottom{position:absolute;inset:auto 7% 44px;text-align:center}.masthead-bottom p{max-width:1000px;margin-inline:auto;font-size:14px;line-height:1.8;letter-spacing:.025em;text-transform:uppercase;text-wrap:balance}
 .story-section{display:grid;grid-template-columns:1fr 1fr;background:var(--wine);color:var(--paper);isolation:isolate}.story-copy{position:relative;padding:210px 14% 60px;overflow:hidden}.story-copy>.script-title{position:absolute;top:4px;left:-.02em;white-space:nowrap}.story-prose{max-width:560px;margin:auto}.story-prose .eyebrow{text-align:center;margin-bottom:32px}.story-prose>p:not(.eyebrow):not(.script-note){text-align:justify}.story-prose>.script-note{text-align:center;margin-top:34px}.story-art{position:relative;display:grid;place-items:center;padding:90px 10%;min-height:900px;background:url('/assets/canva-paisagem.jpg') center/cover no-repeat;overflow:hidden}.story-portrait{width:100%;height:auto;max-width:495px;aspect-ratio:494/621;object-fit:cover;object-position:center;border:14px solid var(--wine);border-radius:50%;position:relative;z-index:1}.story-oyster{position:absolute;width:75%;max-width:none;right:-35%;bottom:-2%;opacity:.9}.photo-spread{width:100%;background:#13170d}.photo-spread img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}
 .meaning-section{position:relative;isolation:isolate;overflow:hidden;background:#080705;color:var(--paper);padding:270px 12% 100px;min-height:900px}.meaning-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.21;z-index:-1}.meaning-section>.script-title{position:absolute;top:12px;left:-.025em;font-size:clamp(130px,20vw,290px);color:#9b4f52;white-space:nowrap}.meaning-copy{max-width:840px;margin-left:auto;position:relative;z-index:1}.meaning-copy .eyebrow{text-align:center;margin-bottom:40px}.meaning-copy>p:not(.eyebrow):not(.script-note){text-align:justify}.meaning-copy .script-note{margin-top:38px;text-align:center}.meaning-shells{position:absolute;bottom:-8%;right:-15%;width:48%;opacity:.45;pointer-events:none}
@@ -272,3 +272,51 @@
   .details-photo > div { inset-inline: 20px; }
   .details-photo h2 { font-size: 34px; }
 }
+
+/* Exact 1440 × 900 Canva exports, with working controls at the original positions. */
+.canva-art, .canva-controls, .canva-description { display: none; }
+.adaptive-content { display: contents; }
+@media (min-width: 901px) {
+  .header { display: none; }
+  .canva-page {
+    display: block; position: relative; isolation: isolate;
+    width: 100%; height: auto; min-height: 0; max-height: none;
+    margin: 0; padding: 0; background: none; overflow: visible;
+  }
+  .canva-page::before, .canva-page::after { display: none; }
+  .canva-page > .adaptive-content { display: none; }
+  .canva-art, .canva-controls { display: block; }
+  .canva-art picture { display: block; }
+  .canva-art img {
+    display: block; position: static; width: 100%; max-width: none;
+    height: auto; aspect-ratio: 1440 / 900; margin: 0; padding: 0;
+    object-fit: contain; opacity: 1; filter: none; transform: none;
+  }
+  .canva-controls { position: absolute; inset: 0; pointer-events: none; }
+  .art-hotspot {
+    position: absolute; display: block; pointer-events: auto;
+    padding: 0; margin: 0; border: 0; background: transparent;
+    color: var(--paper); cursor: pointer; min-height: 44px;
+  }
+  .art-hotspot:focus-visible {
+    outline: 2px solid var(--paper); outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--wine); border-radius: 2px;
+  }
+  .hotspot-home { left: 5%; top: 1.78%; width: 20%; height: 11.33%; }
+  .hotspot-story { left: 67.08%; top: 3.56%; width: 7.64%; height: 7.78%; }
+  .hotspot-day { left: 75.56%; top: 3.56%; width: 7.64%; height: 7.78%; }
+  .hotspot-invitation { left: 82.92%; top: 3.56%; width: 12.64%; height: 7.78%; }
+  .hotspot-calendar { left: 29.17%; top: 68.33%; width: 13.06%; height: 7.22%; }
+  .hotspot-map { left: 59.03%; top: 68.33%; width: 11.81%; height: 7.22%; }
+  .hotspot-rsvp { left: 52.92%; top: 68.78%; width: 33.89%; height: 7.78%; }
+  .hotspot-contact { left: 62.5%; top: 90.44%; width: 9.72%; height: 7.33%; }
+  .hotspot-admin { left: 72.22%; top: 90.44%; width: 8.68%; height: 7.33%; }
+  .hotspot-top { left: 81.25%; top: 90.44%; width: 7.99%; height: 7.33%; }
+  /* Vector lettering is accompanied by real text for assistive technology. */
+  .canva-description {
+    display: block; position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
