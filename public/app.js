@@ -21,8 +21,25 @@ async function api(url, data) {
 function feedback(selector, message, isError = false) { const node = $(selector); node.textContent = message; node.classList.toggle('error', isError); }
 async function busy(button, fn) { button.disabled = true; try { await fn(); } finally { button.disabled = false; } }
 
-$('.menu-button').addEventListener('click', event => { const open = $('#menu').classList.toggle('open'); event.currentTarget.setAttribute('aria-expanded', String(open)); event.currentTarget.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); });
-$('#menu').addEventListener('click', e => { if (e.target.closest('a')) { $('#menu').classList.remove('open'); $('.menu-button').setAttribute('aria-expanded', 'false'); $('.menu-button').setAttribute('aria-label', 'Abrir menu'); } });
+function closeMenu() {
+  $('#menu').classList.remove('open');
+  $('.menu-button').setAttribute('aria-expanded', 'false');
+  $('.menu-button').setAttribute('aria-label', 'Abrir menu');
+}
+$('.menu-button').addEventListener('click', event => {
+  const open = $('#menu').classList.toggle('open');
+  event.currentTarget.setAttribute('aria-expanded', String(open));
+  event.currentTarget.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+$('#menu').addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && $('#menu').classList.contains('open')) {
+    closeMenu(); $('.menu-button').focus();
+  }
+});
+document.addEventListener('click', event => {
+  if ($('#menu').classList.contains('open') && !event.target.closest('.header')) closeMenu();
+});
 
 const rsvpDialog = $('#rsvp-dialog');
 document.querySelectorAll('[data-open-rsvp]').forEach(button => button.addEventListener('click', () => {
