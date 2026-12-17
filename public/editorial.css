@@ -333,7 +333,7 @@
 @media (max-width: 900px) {
   .header { display: flex; position: absolute; inset: 0 0 auto; z-index: 30; width: 100%; min-height: 96px; height: 96px; padding: 12px 20px; gap: 12px; background: transparent; color: var(--paper); border: 0; }
   .header .brand { display: flex; min-width: 0; gap: 12px; }
-  .brand img { flex: 0 0 35px; width: 35px; height: 60px; }
+  .brand img { flex: 0 0 42px; width: 42px; height: 72px; }
   .brand > span { font-size: 14px; letter-spacing: .07em; }
   .brand i { font: inherit; margin: 0 3px; }
   .menu-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 1px solid #fbf8ef66; }
@@ -349,7 +349,7 @@
   .masthead { height: min(100svh,720px); min-height: 540px; max-height: 800px; background: #000; overflow: hidden; }
   .masthead::after { display: block; content: ''; position: absolute; inset: 0; background: linear-gradient(#0004,transparent 35%,#0009); z-index: -1; pointer-events: none; }
   .masthead-photo { width: 100%; height: 100%; object-fit: cover; object-position: 53% 72%; opacity: .55; }
-  .masthead-identity { padding-bottom: 30px; }
+  .masthead-identity { padding-bottom: 0; }
   .masthead h1 { width: min(84%,390px); }
   .masthead-bottom { inset: auto 24px max(24px,env(safe-area-inset-bottom)); }
   .masthead-bottom p { max-width: 480px; font-size: 16px; line-height: 1.6; letter-spacing: .015em; text-wrap: balance; }
@@ -367,12 +367,12 @@
   .photo-spread { background: #13170d; }
   .photo-spread > .adaptive-content > img { width: 100%; height: auto; max-height: 600px; aspect-ratio: 1.6; object-fit: cover; }
   .meaning-section { min-height: 0; padding: 34px 24px 44px; background: #11100d; color: var(--paper); overflow: hidden; }
-  .meaning-background { opacity: .14; object-position: center; }
-  .meaning-section .adaptive-content > .script-title { position: static; width: 100%; margin: 0 0 12px; font-size: clamp(50px,15vw,96px); line-height: 1.2; color: #c08c8f; white-space: nowrap; text-align: left; }
+  .meaning-background { opacity: .22; object-position: 58% center; }
+  .meaning-section .adaptive-content > .script-title { position: static; width: 100%; margin: 0 0 12px; font-size: clamp(50px,15vw,96px); line-height: 1.2; color: #9f5b60; white-space: nowrap; text-align: left; }
   .meaning-copy { width: 90%; max-width: 560px; margin: 0 0 0 auto; font-size: 1rem; line-height: 1.7; }
   .meaning-copy .eyebrow { margin-bottom: 24px; font-size: 14px; letter-spacing: .12em; }
   .meaning-copy .script-note { font-size: 30px; line-height: 1.4; margin-top: 28px; }
-  .meaning-shells { width: 70%; right: -42%; bottom: -4%; opacity: .16; }
+  .meaning-shells { width: min(54%,280px); right: -16%; bottom: -2%; opacity: .4; }
   .day-section { min-height: 0; padding: 34px 20px 52px; background: var(--olive); color: var(--paper); }
   .day-section::before { display: block; opacity: .2; }
   .day-section::after { display: block; height: 20px; background-size: 100px 20px; }
@@ -405,9 +405,9 @@
   .rsvp-action .button { width: 100%; min-height: 56px; padding: 12px 10px; justify-content: center; text-align: center; font-size: 16px; line-height: 1.4; }
   .rsvp-action > p:last-child { font-size: 16px; line-height: 1.6; margin-top: 14px; }
   .dress-code-section { display: grid; place-items: center; padding: 34px 16px; min-height: 0; background: #3e0f0f url('/assets/canva-losangos.jpg') center/cover; }
-  .dress-code-card { width: min(100%,460px); min-height: clamp(470px,136vw,630px); display: grid; grid-template-columns: minmax(0,1fr); }
-  .dress-code-lace { grid-area: 1/1; width: 100%; height: 100%; align-self: stretch; object-fit: fill; }
-  .dress-code-copy { grid-area: 1/1; position: relative; inset: auto; margin: 21% 22%; padding: 6px 0; }
+  .dress-code-card { width: min(100%,460px); min-height: 0; aspect-ratio: 869 / 1159; display: grid; grid-template-columns: minmax(0,1fr); }
+  .dress-code-lace { grid-area: 1/1; width: 100%; height: 100%; align-self: stretch; object-fit: contain; }
+  .dress-code-copy { grid-area: 1/1; position: relative; inset: auto; margin: 18% 19%; padding: 6px 0; }
   .dress-code-copy .eyebrow { font-size: 14px; letter-spacing: .1em; }
   .dress-code-copy h2 { font-size: 18px; line-height: 1.2; letter-spacing: .04em; margin: 4px 0 22px; }
   .dress-code-guidance { font-size: 16px; line-height: 1.5; }
@@ -450,7 +450,7 @@
   .rsvp-card { padding-inline: 16px; }
   .rsvp-layout { gap: 14px; }
   .dress-code-section { padding-inline: 10px; }
-  .dress-code-copy { margin-inline: 21%; }
+  .dress-code-copy { margin-inline: 19%; }
   .dress-code-copy h2 { font-size: 17px; }
   .details-copy { padding-inline: 14px; }
 }
@@ -461,12 +461,12 @@
   .header nav { inset-inline: 16px; }
   .masthead { height: min(100svh,740px); min-height: 580px; }
   .masthead h1 { width: min(86%,390px); }
-  .masthead-bottom p { font-size: .9375rem; line-height: 1.65; }
+  .masthead-bottom p { font-size: 1rem; line-height: 1.6; }
   .story-copy { padding: 34px 24px 42px; }
   .story-copy > .script-title { font-size: clamp(52px,15vw,80px); margin-bottom: 22px; }
   .story-prose { display: flow-root; }
   .story-prose .eyebrow { text-align: left; margin-bottom: 24px; }
-  .story-art { position: relative; inset: auto; float: right; width: 42%; height: clamp(245px,68vw,340px); min-height: 0; margin: 0 -24px 18px 18px; padding: 22px 12px 36px; background-position: center; border-radius: 90px 0 0 0; }
+  .story-art { position: relative; inset: auto; float: right; width: 42%; height: clamp(245px,68vw,340px); min-height: 0; margin: 0 -24px 18px 18px; padding: 22px 12px 36px; background-position: center; border-radius: 0; }
   .story-portrait { position: relative; top: auto; width: 100%; border-width: 3px; }
   .story-oyster { width: 115%; right: -65%; bottom: -4%; }
   .story-prose > .script-note { clear: both; font-size: clamp(28px,8vw,38px); margin-top: 28px; }
@@ -475,7 +475,7 @@
   .meaning-copy { width: 100%; max-width: none; }
   .meaning-copy .eyebrow { text-align: left; margin-bottom: 24px; }
   .meaning-copy .script-note { font-size: 30px; margin-top: 30px; }
-  .meaning-background { opacity: .18; }
+  .meaning-background { opacity: .22; }
   .day-section { padding: 38px 20px 48px; }
   .day-section .adaptive-content > .script-title { font-size: clamp(72px,22vw,108px); margin-bottom: 28px; }
   .day-layout { grid-template-columns: minmax(0,38fr) minmax(0,62fr); }
@@ -499,8 +499,10 @@
   .rsvp-action > p:last-child { font-size: .875rem; }
   .dress-code-section { padding-block: 30px; }
   .details-section { grid-template-columns: minmax(0,34fr) minmax(0,66fr); }
-  .details-photo { height: clamp(300px,90vw,480px); }
-  .details-photo > img { object-position: 38% 58%; }
+  .details-photo { height: auto; min-height: 0; overflow: hidden; isolation: isolate; }
+  .details-photo > img { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1075 / 1613; object-fit: contain; object-position: center; z-index: 0; }
+  .details-photo::after { display: none; }
+  .details-photo > div { position: relative; inset: auto; padding: 16px 9px 20px; }
   .details-copy { padding: 28px 18px 38px; }
   .details-photo h2 { font-size: clamp(24px,6.5vw,34px); }
   .details-photo .eyebrow { font-size: .75rem; }
@@ -517,4 +519,10 @@
   .rsvp-card { padding-inline: 16px; }
   .rsvp-layout { gap: 20px 16px; }
   .details-copy { padding-inline: 14px; }
+  .dress-code-section { padding-inline: 0; }
+  .dress-code-copy { margin: 18% 19%; padding: 0; }
+  .dress-code-copy h2 { font-size: 1rem; line-height: 1.15; letter-spacing: .015em; margin: 4px 0 12px; }
+  .dress-code-guidance { line-height: 1.4; }
+  .dress-code-colors { margin-top: 12px; gap: 5px; }
+  .dress-code-colors li { line-height: 1.4; }
 }
