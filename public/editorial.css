@@ -320,6 +320,10 @@
     white-space: nowrap; border: 0;
   }
 }
+/* Keep the Canva pages centered instead of enlarging them across wide monitors. */
+@media (min-width: 901px) {
+  body.wedding-page { width: min(1280px,calc(100% - 48px)); margin-inline: auto; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Touch targets scale with the artwork; the invitation dialog stays readable. */
