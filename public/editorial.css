@@ -577,3 +577,126 @@
   .details-photo h2 { font-size: 30px; }
   .details-copy { padding-inline: 22px; }
 }
+
+/* Render the site as text and individual photographs, with independent section heights. */
+.masthead h1 img, .footer-logo { filter: none; mix-blend-mode: normal; transform: none; }
+@media (min-width: 901px) {
+  body.wedding-page { width: 100%; max-width: 1920px; margin: 0 auto; }
+  .canva-page > .adaptive-content { display: contents; }
+  .header { display: flex; position: absolute; inset: 0 0 auto; z-index: 30; width: min(1560px,calc(100% - 80px)); height: 104px; min-height: 104px; margin-inline: auto; padding: 6px 0; gap: 24px; }
+  .brand img { width: 50px; height: 90px; }
+  .brand > span { font-size: 14px; }
+  .header nav { display: flex; position: static; padding: 0; background: none; align-items: center; gap: clamp(18px,2vw,32px); font-size: 14px; }
+  .header nav a { min-height: 44px; }
+  .menu-button { display: none; }
+  .masthead { display: block; height: clamp(560px,82svh,720px); min-height: 0; max-height: none; background: #080a07; overflow: hidden; }
+  .masthead::after { display: block; content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0005,transparent 40%,#0008); pointer-events: none; }
+  .masthead-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; opacity: .5; }
+  .masthead-identity { padding: 50px 0 20px; }
+  .masthead h1 { width: clamp(420px,34vw,560px); max-width: 70%; }
+  .masthead-bottom { inset: auto 40px 28px; }
+  .masthead-bottom p { max-width: 1100px; font-size: 16px; line-height: 1.7; letter-spacing: .015em; }
+  .story-section { display: block; min-height: 0; height: auto; background: var(--wine); color: var(--paper); }
+  .story-copy { display: flow-root; position: relative; width: 100%; padding: 34px calc(38% + clamp(40px,4.5vw,88px)) 40px clamp(40px,4.5vw,88px); overflow: visible; }
+  .story-copy > .script-title { position: static; width: 100%; max-width: 760px; margin: 0 auto 20px; padding: 0; font-size: clamp(96px,8.5vw,140px); line-height: 1.05; white-space: nowrap; }
+  .story-prose { clear: none; width: 100%; max-width: 760px; margin: 0 auto; padding: 0; font-size: 16px; line-height: 1.65; }
+  .story-prose .eyebrow { font-size: 14px; line-height: 1.6; letter-spacing: .1em; margin-bottom: 20px; }
+  .story-prose > p:not(.eyebrow):not(.script-note) { text-align: left; }
+  .story-prose > p + p { margin-top: 14px; }
+  .story-prose > .script-note { font-size: 32px; line-height: 1.3; margin-top: 24px; }
+  .story-art { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 38%; height: 100%; min-height: 0; padding: 38px clamp(32px,4.2vw,80px); background-size: cover; background-position: center; overflow: hidden; }
+  .story-portrait { position: relative; inset: auto; width: 100%; max-width: 400px; height: auto; aspect-ratio: 494 / 621; border-width: 8px; object-fit: cover; object-position: center 90%; }
+  .story-oyster { width: 100%; right: -56%; bottom: -6%; opacity: .9; }
+  .photo-spread { background: #13170d; overflow: hidden; }
+  .photo-spread > .adaptive-content > img { display: block; width: 100%; height: clamp(380px,40vw,600px); max-height: none; aspect-ratio: auto; object-fit: cover; object-position: 50% 30%; }
+  .master-page-05 > .adaptive-content > img { object-position: 50% 25%; }
+  .master-page-08 > .adaptive-content > img { object-position: 50% 20%; }
+  .meaning-section { display: block; height: auto; min-height: 0; padding: 34px clamp(48px,7vw,136px) 44px; background: #11100d; color: var(--paper); overflow: hidden; }
+  .meaning-background { opacity: .22; object-position: center; }
+  .meaning-section .adaptive-content > .script-title { position: static; width: min(100%,1320px); margin: 0 auto 16px; font-size: clamp(104px,9vw,156px); line-height: 1.05; color: #9f5b60; white-space: nowrap; }
+  .meaning-copy { width: min(78%,960px); max-width: 960px; margin: 0 0 0 auto; font-size: 17px; line-height: 1.65; }
+  .meaning-copy .eyebrow { font-size: 14px; margin-bottom: 22px; }
+  .meaning-copy > p:not(.eyebrow):not(.script-note) { text-align: left; }
+  .meaning-copy > p + p { margin-top: 16px; }
+  .meaning-copy .script-note { margin-top: 26px; font-size: 34px; line-height: 1.3; }
+  .meaning-shells { width: min(32%,430px); right: -9%; bottom: -5%; opacity: .4; }
+  .day-section { display: block; height: auto; min-height: 0; padding: 36px clamp(40px,7vw,136px) 58px; background: var(--olive); color: var(--paper); }
+  .day-section::before { display: block; opacity: .3; }
+  .day-section::after { display: block; height: 26px; background-size: 130px 26px; }
+  .day-section .adaptive-content > .script-title { display: flex; justify-content: center; align-items: baseline; gap: .55em; position: static; width: min(100%,1100px); margin: 0 auto 28px; padding: 0; font-size: clamp(104px,8vw,132px); line-height: 1.05; text-align: center; transform: none; }
+  .day-section .script-title span { display: inline; transform: none; margin: 0; }
+  .day-section .script-title br { display: none; }
+  .day-content { width: min(100%,920px); max-width: 920px; margin: 0 auto; }
+  .day-content > .eyebrow { margin-bottom: 26px; font-size: 14px; }
+  .date-editorial, .venue { padding: 8px 32px 12px; }
+  .date-editorial time { margin-bottom: 24px; }
+  .big-day { font-size: 78px; line-height: 1.15; }
+  .date-month, .date-year { font-size: 18px; line-height: 1.5; letter-spacing: .08em; }
+  .venue img { width: 132px; height: 60px; margin-bottom: 8px; }
+  .venue h3 { font-size: 14px; margin-bottom: 14px; }
+  .venue > p { font-size: 17px; line-height: 1.75; margin-bottom: 22px; }
+  .day-layout .text-link { min-height: 48px; font-size: 16px; }
+  .rsvp-section { display: block; height: auto; min-height: 0; padding: 40px clamp(48px,9vw,180px) 0; background: repeating-linear-gradient(90deg,#49492b 0 16px,var(--paper) 16px 32px); color: var(--paper); }
+  .rsvp-card { width: min(100%,1200px); min-height: 0; padding: 44px clamp(40px,5vw,96px) 48px; border-radius: 50% 50% 0 0 / 230px 230px 0 0; background: #370b05; }
+  .rsvp-monogram { width: 96px; height: 120px; margin: 0 auto 20px; filter: none; mix-blend-mode: normal; }
+  .rsvp-card > .eyebrow { font-size: 14px; text-align: center; margin-bottom: 28px; }
+  .rsvp-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(40px,5vw,88px); align-items: center; text-align: left; }
+  .rsvp-intro { display: block; }
+  .rsvp-intro h2 { font-size: 42px; line-height: 1.2; margin-bottom: 22px; padding-left: 6px; }
+  .rsvp-intro > p { font-size: 16px; line-height: 1.7; }
+  .rsvp-action .eyebrow { font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+  .rsvp-action .button { font-size: 16px; min-height: 54px; }
+  .rsvp-action > p:last-child { font-size: 16px; line-height: 1.6; margin-top: 16px; }
+  .dress-code-section { display: grid; place-items: center; height: auto; min-height: 0; padding: 30px 32px; background: #3e0f0f url('/assets/canva-losangos.jpg') center / cover; }
+  .dress-code-card { display: grid; grid-template-columns: minmax(0,1fr); width: min(440px,100%); min-height: 0; aspect-ratio: 869 / 1159; }
+  .dress-code-lace { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; }
+  .dress-code-copy { position: relative; inset: auto; grid-area: 1 / 1; margin: 18% 19%; padding: 0; }
+  .dress-code-copy .eyebrow { font-size: 14px; letter-spacing: .1em; }
+  .dress-code-copy h2 { font-size: 18px; line-height: 1.2; margin: 4px 0 24px; }
+  .dress-code-guidance { font-size: 16px; line-height: 1.5; }
+  .dress-code-colors { margin-top: 20px; gap: 8px; }
+  .dress-code-colors li { font-size: 16px; line-height: 1.5; }
+  .details-section { display: grid; grid-template-columns: minmax(0,31.25fr) minmax(0,68.75fr); height: auto; min-height: 560px; background: var(--paper); align-items: stretch; }
+  .details-photo { position: relative; top: auto; min-height: 0; height: auto; }
+  .details-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 62%; z-index: -2; }
+  .details-photo > div { position: absolute; inset: auto 22px 36px; display: block; padding: 0; }
+  .details-photo h2 { font-size: clamp(32px,2.8vw,42px); line-height: 1.15; margin-top: 12px; }
+  .details-photo .eyebrow { font-size: 12px; line-height: 1.6; }
+  .details-copy { padding: 36px clamp(48px,6vw,112px) 42px; }
+  .details-monogram { width: 72px; height: 96px; margin-bottom: 28px; filter: none; mix-blend-mode: normal; }
+  .faq { max-width: 720px; }
+  .faq > div + div { margin-top: 24px; }
+  .faq h3 { font-size: 16px; line-height: 1.6; margin-bottom: 8px; }
+  .faq p { font-size: 16px; line-height: 1.75; }
+  .details-boat { width: min(36%,320px); right: -7%; bottom: -7%; opacity: .12; }
+  .footer { display: flex; align-items: flex-end; height: clamp(500px,34vw,600px); min-height: 0; background: #000; color: var(--paper); overflow: hidden; }
+  .footer-background { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; opacity: .38; }
+  .footer-content { width: min(1440px,calc(100% - 80px)); margin: 0 auto 22px; }
+  .footer-logo { width: 310px; max-width: 50%; margin: 0 auto 26px; }
+  .footer-bottom { font-size: 16px; line-height: 1.6; padding-top: 14px; }
+  .footer-bottom > span { font-size: 12px; }
+  .footer-bottom a { min-height: 48px; }
+}
+@media (min-width: 1101px) {
+  .header nav a[href='#celebracao'], .header nav a[href='#dress-code'], .header nav a[href='#detalhes'] { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .header { width: calc(100% - 48px); }
+  .menu-button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-height: 44px; border: 1px solid #fbf8ef66; }
+  .header nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 24px; background: var(--wine); font-size: 16px; }
+  .header nav.open { display: flex; }
+  .header nav a { min-height: 48px; padding-block: 12px; border-bottom: 1px solid #fbf8ef25; }
+  .story-copy { padding-inline: 36px calc(38% + 36px); }
+  .story-copy > .script-title { font-size: 88px; }
+  .story-art { padding-inline: 28px; }
+  .meaning-copy { width: 90%; }
+  .rsvp-section { padding-inline: 36px; }
+  .rsvp-card { padding-inline: 44px; }
+  .rsvp-layout { gap: 36px; }
+  .rsvp-intro h2 { font-size: 36px; }
+  .details-copy { padding-inline: 40px; }
+}
+
+@media (min-width: 1600px) {
+  .masthead-photo { object-position: 50% 58%; }
+}
