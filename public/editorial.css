@@ -700,3 +700,57 @@
 @media (min-width: 1600px) {
   .masthead-photo { object-position: 50% 58%; }
 }
+
+/* Full-height compositions keep their content at a comfortable reading size. */
+@media (min-width: 901px) {
+  .canva-page { min-height: 100svh; }
+  .masthead { height: 100svh; }
+  .story-copy { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 48px; }
+  .story-copy > .script-title { font-size: clamp(88px,7.5vw,120px); }
+  .story-prose { margin-block: 0; }
+  .photo-spread > .adaptive-content > img { height: 100svh; }
+  .meaning-section { display: flex; flex-direction: column; justify-content: center; padding-block: 48px; }
+  .meaning-section .adaptive-content > .script-title { font-size: clamp(96px,8vw,132px); }
+  .meaning-copy { font-size: 16px; }
+  .day-section { display: flex; flex-direction: column; justify-content: center; padding-block: 48px 64px; }
+  .day-section .adaptive-content > .script-title { font-size: clamp(96px,7.5vw,120px); margin-bottom: 40px; }
+  .day-content { margin-block: 0; }
+  .rsvp-section { display: flex; padding-top: 48px; }
+  .rsvp-card { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 48px); margin-block: 0; }
+  .rsvp-intro h2 { font-size: 40px; }
+  .dress-code-section { min-height: 100svh; }
+  .details-section { min-height: 100svh; }
+  .details-copy { display: flex; flex-direction: column; justify-content: center; }
+  .details-monogram { flex-shrink: 0; }
+  .faq { margin-block: 0; }
+  .footer { height: 100svh; }
+  .footer-content { min-height: calc(100svh - 44px); display: flex; flex-direction: column; }
+  .footer-logo { margin: auto; }
+}
+@media (max-width: 900px) {
+  .masthead { height: 100svh; min-height: 100svh; max-height: none; }
+  .story-section, .meaning-section, .day-section, .rsvp-section, .dress-code-section { min-height: 100svh; }
+  .day-section { display: flex; flex-direction: column; justify-content: center; }
+  .day-content { margin-block: 0; }
+  .rsvp-section { display: flex; }
+  .rsvp-card { min-height: calc(100svh - 30px); display: flex; flex-direction: column; justify-content: center; }
+  .photo-spread > .adaptive-content > img { height: auto; max-height: none; aspect-ratio: 1.6; object-fit: cover; object-position: center; }
+  .footer { min-height: 100svh; height: auto; }
+}
+
+/* Content stays visible until the entrance observer is ready. */
+.motion-ready .reveal-item {
+  opacity: 0;
+  transform: translate3d(0,18px,0);
+  transition: opacity 700ms ease, transform 850ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--entrance-delay,0ms);
+}
+.motion-ready .reveal-photo { transform: scale(1.025); }
+.motion-ready .reveal-item.is-visible, .motion-ready .reveal-item:focus-within { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motion-ready .reveal-item { opacity: 1; transform: none; transition: none; }
+}
+@media print {
+  .motion-ready .reveal-item { opacity: 1; transform: none; transition: none; }
+}

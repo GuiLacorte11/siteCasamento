@@ -1,4 +1,53 @@
 const $ = selector => document.querySelector(selector);
+
+// Reveal each detail once, keeping the page readable without JavaScript or motion.
+function setupEntranceMotion() {
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (preference.matches || !('IntersectionObserver' in window)) return;
+
+  const selectors = [
+    '.masthead h1', '.masthead-bottom p',
+    '.story-copy > .script-title', '.story-portrait', '.story-prose > p',
+    '.photo-spread > .adaptive-content > img',
+    '.meaning-section .script-title', '.meaning-copy > p',
+    '.day-section .script-title', '.day-content > .eyebrow', '.date-editorial', '.venue',
+    '.rsvp-monogram', '.rsvp-card > .eyebrow', '.rsvp-intro', '.rsvp-action',
+    '.dress-code-card', '.details-photo > div', '.details-monogram', '.faq > div',
+    '.footer-logo', '.footer-bottom'
+  ].join(',');
+  const items = [...document.querySelectorAll(selectors)];
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -20px 0px', threshold: 0 });
+
+  document.querySelectorAll('.canva-page').forEach(section => {
+    section.querySelectorAll(selectors).forEach((item, index) => {
+      item.classList.add('reveal-item');
+      if (item.matches('.photo-spread img')) item.classList.add('reveal-photo');
+      item.style.setProperty('--entrance-delay', `${Math.min(index * 35, 140)}ms`);
+      observer.observe(item);
+    });
+  });
+  document.documentElement.classList.add('motion-ready');
+
+  // Keyboard navigation and a changed system preference always reveal content.
+  document.addEventListener('focusin', event => {
+    const item = event.target.closest('.reveal-item');
+    if (item) { item.classList.add('is-visible'); observer.unobserve(item); }
+  });
+  preference.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    document.documentElement.classList.remove('motion-ready');
+    items.forEach(item => item.classList.add('is-visible'));
+  });
+}
+setupEntranceMotion();
+
 const staticDeployment = document.querySelector('meta[name="site-mode"]')?.content === 'static';
 if (staticDeployment) {
   $('#find-guest').hidden = true;
