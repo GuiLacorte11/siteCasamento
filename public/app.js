@@ -16,21 +16,34 @@ function setupEntranceMotion() {
     '.footer-logo', '.footer-bottom'
   ].join(',');
   const items = [...document.querySelectorAll(selectors)];
+  const show = (item, step = 0) => {
+    item.style.setProperty('--entrance-delay', `${Math.min(step * 95, 665)}ms`);
+    item.classList.add('is-visible');
+  };
+  // Long phone sections reveal each item as it is reached.
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
+    entries.filter(entry => entry.isIntersecting).forEach((entry, step) => {
+      show(entry.target, step);
       observer.unobserve(entry.target);
     });
   }, { rootMargin: '0px 0px -20px 0px', threshold: 0 });
+  // Full-screen pages play one sequence when they are settling into view.
+  const pages = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('.reveal-item:not(.is-visible)').forEach(show);
+      pages.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
 
   document.querySelectorAll('.canva-page').forEach(section => {
-    section.querySelectorAll(selectors).forEach((item, index) => {
+    const long = section.offsetHeight > window.innerHeight * 1.1;
+    section.querySelectorAll(selectors).forEach(item => {
       item.classList.add('reveal-item');
       if (item.matches('.photo-spread img')) item.classList.add('reveal-photo');
-      item.style.setProperty('--entrance-delay', `${Math.min(index * 35, 140)}ms`);
-      observer.observe(item);
+      if (long) observer.observe(item);
     });
+    if (!long) pages.observe(section);
   });
   document.documentElement.classList.add('motion-ready');
 
@@ -42,6 +55,7 @@ function setupEntranceMotion() {
   preference.addEventListener('change', event => {
     if (!event.matches) return;
     observer.disconnect();
+    pages.disconnect();
     document.documentElement.classList.remove('motion-ready');
     items.forEach(item => item.classList.add('is-visible'));
   });
