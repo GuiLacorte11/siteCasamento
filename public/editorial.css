@@ -883,3 +883,50 @@ main > section[id] { scroll-margin-top: 0; }
 
 /* Desenho do local com fundo transparente: sem retangulo preto durante a entrada. */
 .venue img { filter: none; mix-blend-mode: normal; }
+
+/* Monogramas em vetor, renda continua e fundo escuro atras das barras do navegador. */
+html, body { background: #0b0a08; }
+.brand img { filter: none; mix-blend-mode: normal; }
+.day-section::after { height: 40px; bottom: 0; background: url('/assets/renda-continua.webp') center/auto 40px repeat-x; }
+
+@media (max-width: 600px) {
+  :root { --topo: 0px; --pagina: calc(100lvh + var(--topo)); }
+  html { touch-action: manipulation; }
+  .menu-button, a, button { touch-action: manipulation; }
+
+  /* Cada pagina cobre a tela mesmo com as barras do navegador recolhidas. */
+  .masthead, .footer { height: var(--pagina); min-height: var(--pagina); }
+  .story-art { height: var(--pagina); padding-bottom: clamp(56px,calc(24svh - 90px),150px); }
+  .photo-spread, .day-section, .rsvp-section, .dress-code-section, .details-section, .meaning-section { min-height: var(--pagina); }
+  .photo-spread picture > img { height: var(--pagina); }
+  .master-page-05 picture > img { height: auto; }
+  main > section[id], .photo-spread, .footer { scroll-margin-top: calc(-1 * var(--topo)); }
+  main > section#inicio { scroll-margin-top: 0; }
+
+  /* Capa: logo acima das cabecas e frase longe da barra */
+  .masthead-identity { padding-bottom: 43svh; }
+  .masthead h1 { width: min(80%,360px); }
+  .masthead-bottom { inset: auto 28px calc(100lvh - 100svh + var(--topo) + 40px); }
+  .masthead-bottom p { font-size: 15px; line-height: 1.65; }
+
+  /* Textos centralizados pelo que se ve, sem o desvio das hastes e do espacamento */
+  .story-prose .eyebrow, .meaning-copy .eyebrow { text-indent: .14em; }
+  .day-content > .eyebrow { text-indent: .16em; }
+  .rsvp-card > .eyebrow { text-indent: .12em; }
+  .day-section { padding: 40px 28px 84px; }
+  .day-section .script-title span:first-child { padding: 0; transform: translateX(-.16em); }
+  .day-section .script-title span:last-child { padding: 0; transform: translateX(-.02em); }
+
+  /* Convite: conteudo distribuido no arco */
+  .rsvp-section { padding: 30px 14px 0; }
+  .rsvp-card { min-height: calc(var(--pagina) - 30px); padding: 56px 24px 72px; }
+  .rsvp-monogram { width: 104px; height: 138px; margin-bottom: 26px; }
+  .rsvp-intro > p { line-height: 1.65; }
+
+  .details-monogram { width: 68px; height: 100px; }
+  .footer-content { min-height: calc(var(--pagina) - 64px); margin-bottom: 64px; }
+}
+/* iPhone: o Safari mostra uma faixa da pagina acima da area util. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 600px) { :root { --topo: 14px; } }
+}
