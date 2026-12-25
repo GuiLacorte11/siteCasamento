@@ -787,3 +787,14 @@ main > section[id] { scroll-margin-top: 0; }
   .details-photo { height: 100svh; top: 0; }
   .details-photo > img { object-position: 14% 50%; }
 }
+
+/* Monitores ultrawide: o site ocupa toda a largura, sem bordas laterais. */
+@media (min-width: 901px) {
+  body.wedding-page { max-width: none; }
+}
+@media (min-width: 901px) and (min-aspect-ratio: 9/4) {
+  .masthead-photo { object-position: 50% 54%; }
+  .master-page-03 picture > img { object-position: 50% 54%; }
+  .master-page-05 picture > img { object-position: 50% 18%; }
+  .master-page-08 picture > img { object-position: 50% 13%; }
+}
