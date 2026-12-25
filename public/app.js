@@ -8,7 +8,7 @@ function setupEntranceMotion() {
   const selectors = [
     '.masthead h1', '.masthead-bottom p',
     '.story-copy > .script-title', '.story-portrait', '.story-prose > p',
-    '.photo-spread > .adaptive-content > img',
+    '.photo-spread img',
     '.meaning-section .script-title', '.meaning-copy > p',
     '.day-section .script-title', '.day-content > .eyebrow', '.date-editorial', '.venue',
     '.rsvp-monogram', '.rsvp-card > .eyebrow', '.rsvp-intro', '.rsvp-action',
