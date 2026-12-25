@@ -785,4 +785,5 @@ main > section[id] { scroll-margin-top: 0; }
   .story-copy { min-height: 100svh; }
   .master-page-05 picture > img { height: 100svh; }
   .details-photo { height: 100svh; top: 0; }
+  .details-photo > img { object-position: 14% 50%; }
 }
